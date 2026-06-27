@@ -164,6 +164,7 @@ def complete_album(albums):
                 print("You have already completed " + albums[album_number - 1][0])
             else:
                 albums[album_number - 1][3] = COMPLETED
+                sort_albums(albums)
                 print(albums[album_number - 1][0] + " by " + albums[album_number - 1][1] +
                       " completed!")
                 finished = True
