@@ -3,7 +3,7 @@
 Name: CHAI HUA
 Student ID: jd173833
 Date started: 21/06/2026
-GitHub URL: https://github.com/your-username/your-repo
+GitHub URL: https://github.com/AndrewChaih/CHAI-HUA
 """
 
 import random
