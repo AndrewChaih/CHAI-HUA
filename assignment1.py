@@ -6,6 +6,7 @@ Date started: 21/06/2026
 GitHub URL: https://github.com/your-username/your-repo
 """
 
+import random
 from operator import itemgetter
 
 FILENAME = "albums.csv"
@@ -17,7 +18,17 @@ def main():
     """Main function for the albums program."""
     print("Albums Archive 1.0 - by CHAI HUA")
     albums = load_albums()
+    display_menu()
+    choice = input(">>> ").lower()
+    while choice != "q":
+        if choice == "d":
+            display_albums(albums)
+        else:
+            print("Invalid menu choice")
+        display_menu()
+        choice = input(">>> ").lower()
     save_albums(albums)
+    print("Have a nice day :)")
 
 
 def load_albums():
@@ -64,5 +75,32 @@ def sort_albums(albums):
         albums.append(album)
 
 
-if __name__ == '__main__':
-    main()
+def display_menu():
+    print("D - Display all albums")
+    print("R - Recommend a random album")
+    print("A - Add a new album")
+    print("M - Mark an album as completed")
+    print("Q - Quit")
+
+
+def display_albums(albums):
+    """Show all the albums in a nice list."""
+    if len(albums) == 0:
+        print("No albums!")
+        return
+    longest_title = max(len(album[0]) for album in albums)
+    still_want = 0
+    number = 1
+    for album in albums:
+        if album[3] == REQUIRED:
+            star = "*"
+            still_want += 1
+        else:
+            star = " "
+        line = star + str(number) + ". " + album[0].ljust(longest_title) + " by " + album[1]
+        print(line + " " + str(album[2]))
+        number += 1
+    print(str(len(albums)) + " albums in archive. You still want to listen to " +
+          str(still_want) + " albums.")
+
+
