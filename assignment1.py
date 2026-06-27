@@ -23,6 +23,12 @@ def main():
     while choice != "q":
         if choice == "d":
             display_albums(albums)
+        elif choice == "r":
+            recommend_album(albums)
+        elif choice == "a":
+            add_album(albums)
+        elif choice == "m":
+            complete_album(albums)
         else:
             print("Invalid menu choice")
         display_menu()
@@ -104,3 +110,81 @@ def display_albums(albums):
           str(still_want) + " albums.")
 
 
+def recommend_album(albums):
+    """Pick a random album that still needs to be listened to."""
+    still_need = []
+    for album in albums:
+        if album[3] == REQUIRED:
+            still_need.append(album)
+    if len(still_need) == 0:
+        print("No albums left to listen to!")
+    else:
+        pick = random.choice(still_need)
+        print("Not sure what to listen to next?")
+        print("How about... " + pick[0] + " by " + pick[1] + "?")
+
+
+def add_album(albums):
+    """Let the user add a new album."""
+    title = input("Title: ")
+    while title == "":
+        print("Input cannot be blank")
+        title = input("Title: ")
+    artist = input("Artist: ")
+    while artist == "":
+        print("Input cannot be blank")
+        artist = input("Artist: ")
+    year = get_number("Year: ")
+    new_album = [title, artist, year, REQUIRED]
+    albums.append(new_album)
+    sort_albums(albums)
+    print(title + " by " + artist + " (" + str(year) + ") added to Albums Archive.")
+
+
+def complete_album(albums):
+    """Change an album from required to completed."""
+    has_required = False
+    for album in albums:
+        if album[3] == REQUIRED:
+            has_required = True
+    if not has_required:
+        print("No required albums.")
+        return
+    display_albums(albums)
+    print("Enter the number of an album to mark as completed")
+    finished = False
+    while not finished:
+        try:
+            album_number = int(input(">>> "))
+            if album_number <= 0:
+                print("Number must be > 0")
+            elif album_number > len(albums):
+                print("Invalid album number")
+            elif albums[album_number - 1][3] == COMPLETED:
+                print("You have already completed " + albums[album_number - 1][0])
+            else:
+                albums[album_number - 1][3] = COMPLETED
+                print(albums[album_number - 1][0] + " by " + albums[album_number - 1][1] +
+                      " completed!")
+                finished = True
+        except ValueError:
+            print("Invalid input; enter a valid number")
+
+
+def get_number(prompt):
+    """Ask for a number and keep asking until it works."""
+    valid = False
+    while not valid:
+        try:
+            number = int(input(prompt))
+            if number <= 0:
+                print("Number must be > 0")
+            else:
+                valid = True
+                return number
+        except ValueError:
+            print("Invalid input; enter a valid number")
+
+
+if __name__ == '__main__':
+    main()
